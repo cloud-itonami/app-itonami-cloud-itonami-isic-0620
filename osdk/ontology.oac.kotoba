@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-0620
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.gaswellextraction.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-0620")
+  (:iri-base "https://itonami.cloud/ns/gas-well-extraction#")
+
+  (class :gas-well-extraction/GasWellIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:gas-well-extraction/DomainGovernedArtifact])
+    (:primary-key :gas-well-extraction/entityId)
+    (:required [:gas-well-extraction/entityId :gas-well-extraction/wellDesignation :gas-well-extraction/wellDepthMeters :gas-well-extraction/surfaceElevationMeters :gas-well-extraction/drillingStartDate :gas-well-extraction/isOperational])
+    (:invariant "Every WellSafetyAssessment must have isCompliant=true before an ExtractionOperation can proceed to production phase.")
+    (:meaning "Supervising governor that enforces well-safety regulatory compliance across all gasfield operations"))
+
+  (class :gas-well-extraction/WellSafetyAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:gas-well-extraction/DomainGovernedArtifact])
+    (:primary-key :gas-well-extraction/entityId)
+    (:required [:gas-well-extraction/entityId :gas-well-extraction/jurisdictionCode :gas-well-extraction/reservoirPressureKpa :gas-well-extraction/annularPressureKpa :gas-well-extraction/maaspKpa :gas-well-extraction/h2sConcentrationPpm :gas-well-extraction/assessmentDate])
+    (:invariant "GasfieldRegistry.currentPhase must follow the ordered transition sequence: exploration -> development -> mature -> abandoned.")
+    (:meaning "State machine governing gasfield lifecycle transitions from exploration through mature to abandoned"))
+
+  (class :gas-well-extraction/ExtractionOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:gas-well-extraction/DomainGovernedArtifact])
+    (:primary-key :gas-well-extraction/entityId)
+    (:required [:gas-well-extraction/entityId :gas-well-extraction/operationPhase :gas-well-extraction/productionRateM3PerDay :gas-well-extraction/cumulativeProductionM3 :gas-well-extraction/lastSuperstepTimestamp :gas-well-extraction/isSupervised])
+    (:invariant "ProductionSettlement.settledVolumeM3 must equal the sum of all ExtractionOperation.cumulativeProductionM3 values linked to the settlement pe")
+    (:meaning "Audit ledger ensuring production accounting transparency and reconciliation integrity"))
+
+  (class :gas-well-extraction/ProductionSettlement
+    (:extends [:kotoba/Resource])
+    (:implements [:gas-well-extraction/DomainGovernedArtifact])
+    (:primary-key :gas-well-extraction/entityId)
+    (:required [:gas-well-extraction/entityId :gas-well-extraction/settlementPeriodStart :gas-well-extraction/settlementPeriodEnd :gas-well-extraction/settledVolumeM3 :gas-well-extraction/unitPricePerM3 :gas-well-extraction/isReconciled])
+    (:invariant "OperatorIdentity.isVerified must be true before any operator can create or modify GasfieldRegistry entries.")
+    (:meaning "Identity and authorization boundary ensuring only verified operators can manage gasfield resources"))
+
+  (class :gas-well-extraction/GasfieldRegistry
+    (:extends [:kotoba/Resource])
+    (:implements [:gas-well-extraction/DomainGovernedArtifact])
+    (:primary-key :gas-well-extraction/entityId)
+    (:required [:gas-well-extraction/entityId :gas-well-extraction/gasfieldName :gas-well-extraction/totalActiveWells :gas-well-extraction/currentPhase :gas-well-extraction/lastRegistryUpdate :gas-well-extraction/isGovernorActive])
+    (:invariant "GasWellIntake records must remain accessible to the forked operator; no well-integrity or production-accounting data may be exported to a cl")
+    (:meaning "Guard invariant protecting well integrity data from unauthorized surrender to closed SaaS platforms"))
+
+  (class :gas-well-extraction/OperatorIdentity
+    (:extends [:kotoba/Resource])
+    (:implements [:gas-well-extraction/DomainGovernedArtifact])
+    (:primary-key :gas-well-extraction/entityId)
+    (:required [:gas-well-extraction/entityId :gas-well-extraction/operatorName :gas-well-extraction/operatorRole :gas-well-extraction/registrationDate :gas-well-extraction/isVerified])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An identity record for a qualified operator authorized to fork, deploy, run, and manage gas extraction operations."))
+
+  (relation :gas-well-extraction/wellHasSafetyAssessment
+    (:from :gas-well-extraction/GasWellIntake)
+    (:to :gas-well-extraction/WellSafetyAssessment)
+    (:foreign-key :gas-well-extraction/entityId))
+
+  (relation :gas-well-extraction/wellSupportsOperation
+    (:from :gas-well-extraction/GasWellIntake)
+    (:to :gas-well-extraction/ExtractionOperation)
+    (:foreign-key :gas-well-extraction/entityId))
+
+  (relation :gas-well-extraction/operationProducesSettlement
+    (:from :gas-well-extraction/ExtractionOperation)
+    (:to :gas-well-extraction/ProductionSettlement)
+    (:foreign-key :gas-well-extraction/entityId))
+
+  (relation :gas-well-extraction/gasfieldContainsWell
+    (:from :gas-well-extraction/GasfieldRegistry)
+    (:to :gas-well-extraction/GasWellIntake)
+    (:foreign-key :gas-well-extraction/entityId))
+
+  (relation :gas-well-extraction/operatorManagesGasfield
+    (:from :gas-well-extraction/OperatorIdentity)
+    (:to :gas-well-extraction/GasfieldRegistry)
+    (:foreign-key :gas-well-extraction/entityId))
+
+  (action :gas-well-extraction/register-gas-well-intake
+    (:target :gas-well-extraction/GasWellIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new gas-well intake record with well designation, depth, and drilling parameters for a jurisdiction."))
+
+  (action :gas-well-extraction/perform-well-safety-assessment
+    (:target :gas-well-extraction/WellSafetyAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes a per-jurisdiction well-safety regulatory assessment checking reservoir pressure, annular pressure vs MAASP, CO2 corrosion, and H2S vs IDLH thresholds."))
+
+  (action :gas-well-extraction/advance-extraction-phase
+    (:target :gas-well-extraction/ExtractionOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions an extraction operation to the next operational phase within the gasfield simulation superstep loop."))
+
+  (action :gas-well-extraction/reconcile-production-settlement
+    (:target :gas-well-extraction/ProductionSettlement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Reconciles extracted gas volumes against delivery obligations and marks the settlement period as fully reconciled."))
+
+  (action :gas-well-extraction/update-gasfield-registry
+    (:target :gas-well-extraction/GasfieldRegistry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the gasfield registry with new facts, phase transitions, and governance state from the gasfield simulation."))
+
+  (action :gas-well-extraction/verify-operator-identity
+    (:target :gas-well-extraction/OperatorIdentity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verifies a qualified operator identity to authorize fork, deploy, run, and improve gas extraction operations."))
+
+)
