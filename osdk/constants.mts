@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-0620" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-062-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.gaswellextraction" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic0620" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic0620" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Natural Gas Extraction Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 0620 natural gas extraction covering gas-well intake, per-jurisdiction well-safety regulatory assessment, extraction operations, and production settlement for a community opera" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/gas-well-extraction-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-0620 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-0620: cloud-itonami-isic-0620" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic0620ToRepositoryAnchor",
+    "fromObject": "Isic0620SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic0620ToCanonicalParent",
+    "fromObject": "Isic0620SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 11 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-0620-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "GasWellIntake": "entityId",
-  "WellSafetyAssessment": "entityId",
-  "ExtractionOperation": "entityId",
-  "ProductionSettlement": "entityId",
-  "GasfieldRegistry": "entityId",
-  "OperatorIdentity": "entityId"
+  "Isic0620SchemeEntry": "schemeEntryId",
+  "Isic0620ConceptNode": "conceptNodeId",
+  "Isic0620CrosswalkEdge": "crosswalkEdgeId",
+  "Isic0620Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-gas-well-intake": {
-    "objectType": "GasWellIntake",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic0620SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "perform-well-safety-assessment": {
-    "objectType": "WellSafetyAssessment",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic0620ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "advance-extraction-phase": {
-    "objectType": "ExtractionOperation",
-    "primaryKey": "entityId"
-  },
-  "reconcile-production-settlement": {
-    "objectType": "ProductionSettlement",
-    "primaryKey": "entityId"
-  },
-  "update-gasfield-registry": {
-    "objectType": "GasfieldRegistry",
-    "primaryKey": "entityId"
-  },
-  "verify-operator-identity": {
-    "objectType": "OperatorIdentity",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic0620CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
