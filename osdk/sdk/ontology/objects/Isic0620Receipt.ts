@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GasWellIntake } from './GasWellIntake.js';
+import type { Isic0620SchemeEntry } from './Isic0620SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WellSafetyAssessment {
+export namespace Isic0620Receipt {
   export type PropertyKeys =
-    | 'annularPressureKpa'
-    | 'assessmentDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'h2sConcentrationPpm'
-    | 'jurisdictionCode'
-    | 'maaspKpa'
-    | 'reservoirPressureKpa'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly wellIntake: $SingleLinkAccessor<GasWellIntake>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic0620SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnnularPressureKpa'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly annularPressureKpa: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AssessmentDate'
-     */
-    readonly assessmentDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +58,6 @@ export namespace WellSafetyAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,27 +70,39 @@ export namespace WellSafetyAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'H2sConcentrationPpm'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly h2sConcentrationPpm: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'ReceiptId'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MaaspKpa'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly maaspKpa: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReservoirPressureKpa'
+     *   display name: 'RootCid'
      */
-    readonly reservoirPressureKpa: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace WellSafetyAssessment {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WellSafetyAssessment, WellSafetyAssessment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0620Receipt, Isic0620Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WellSafetyAssessment.Props = keyof WellSafetyAssessment.Props,
-  > = $Osdk.Instance<WellSafetyAssessment, OPTIONS, K>;
+    K extends keyof Isic0620Receipt.Props = keyof Isic0620Receipt.Props,
+  > = $Osdk.Instance<Isic0620Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WellSafetyAssessment.Props = keyof WellSafetyAssessment.Props,
+    K extends keyof Isic0620Receipt.Props = keyof Isic0620Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WellSafetyAssessment extends $ObjectTypeDefinition {
+export interface Isic0620Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WellSafetyAssessment';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic0620Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WellSafetyAssessment.ObjectSet;
-    props: WellSafetyAssessment.Props;
-    linksType: WellSafetyAssessment.Links;
-    strictProps: WellSafetyAssessment.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'WellSafetyAssessment';
-    description: 'A per-jurisdiction regulatory assessment of gas-well safety covering reservoir pressure, annular pressure vs MAASP, CO2 corrosion, and H2S exposure thresholds.';
-    displayName: 'Well Safety Assessment';
+    objectSet: Isic0620Receipt.ObjectSet;
+    props: Isic0620Receipt.Props;
+    linksType: Isic0620Receipt.Links;
+    strictProps: Isic0620Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic0620Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-0620.';
+    displayName: 'ISIC-0620 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,24 @@ export interface WellSafetyAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      wellIntake: $ObjectMetadata.Link<GasWellIntake, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic0620SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnnularPressureKpa'
+       *   display name: 'CanonicalTargetId'
        */
-      annularPressureKpa: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AssessmentDate'
-       */
-      assessmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,12 +193,6 @@ export interface WellSafetyAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -210,27 +205,39 @@ export interface WellSafetyAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'H2sConcentrationPpm'
+       *   display name: 'OntologyVerificationState'
        */
-      h2sConcentrationPpm: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'ReceiptId'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaaspKpa'
+       *   display name: 'RepositoryAnchorId'
        */
-      maaspKpa: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReservoirPressureKpa'
+       *   display name: 'RootCid'
        */
-      reservoirPressureKpa: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface WellSafetyAssessment extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.WellSafetyAssessment';
+    rid: 'ri.Isic0620Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WellSafetyAssessment = {
+export const Isic0620Receipt = {
   type: 'object',
-  apiName: 'WellSafetyAssessment',
+  apiName: 'Isic0620Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WellSafetyAssessment',
+    rid: 'ri.Isic0620Receipt',
   },
-} satisfies WellSafetyAssessment & { internalDoNotUseMetadata: { rid: string } } as WellSafetyAssessment;
+} satisfies Isic0620Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic0620Receipt;

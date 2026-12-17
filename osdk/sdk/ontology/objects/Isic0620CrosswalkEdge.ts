@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ExtractionOperation } from './ExtractionOperation.js';
+import type { Isic0620ConceptNode } from './Isic0620ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProductionSettlement {
+export namespace Isic0620CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isReconciled'
-    | 'settledVolumeM3'
-    | 'settlementPeriodEnd'
-    | 'settlementPeriodStart'
-    | 'unitPricePerM3'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly extractionOperation: $SingleLinkAccessor<ExtractionOperation>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic0620ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace ProductionSettlement {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace ProductionSettlement {
     /**
      *   property status: active
      *
-     *   display name: 'IsReconciled'
+     *   display name: 'MappingRelation'
      */
-    readonly isReconciled: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettledVolumeM3'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly settledVolumeM3: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettlementPeriodEnd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly settlementPeriodEnd: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettlementPeriodStart'
+     *   display name: 'TargetConceptCode'
      */
-    readonly settlementPeriodStart: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitPricePerM3'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly unitPricePerM3: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace ProductionSettlement {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProductionSettlement, ProductionSettlement.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0620CrosswalkEdge, Isic0620CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionSettlement.Props = keyof ProductionSettlement.Props,
-  > = $Osdk.Instance<ProductionSettlement, OPTIONS, K>;
+    K extends keyof Isic0620CrosswalkEdge.Props = keyof Isic0620CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic0620CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionSettlement.Props = keyof ProductionSettlement.Props,
+    K extends keyof Isic0620CrosswalkEdge.Props = keyof Isic0620CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProductionSettlement extends $ObjectTypeDefinition {
+export interface Isic0620CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProductionSettlement';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic0620CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProductionSettlement.ObjectSet;
-    props: ProductionSettlement.Props;
-    linksType: ProductionSettlement.Links;
-    strictProps: ProductionSettlement.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ProductionSettlement';
-    description: 'A production settlement record for reconciling extracted gas volumes against delivery obligations and accounting entries.';
-    displayName: 'Production Settlement';
+    objectSet: Isic0620CrosswalkEdge.ObjectSet;
+    props: Isic0620CrosswalkEdge.Props;
+    linksType: Isic0620CrosswalkEdge.Links;
+    strictProps: Isic0620CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic0620CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-0620 concepts to external registries.';
+    displayName: 'ISIC-0620 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface ProductionSettlement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      extractionOperation: $ObjectMetadata.Link<ExtractionOperation, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic0620ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface ProductionSettlement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface ProductionSettlement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReconciled'
+       *   display name: 'MappingRelation'
        */
-      isReconciled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettledVolumeM3'
+       *   display name: 'OntologyVerificationState'
        */
-      settledVolumeM3: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettlementPeriodEnd'
+       *   display name: 'RepositoryAnchorId'
        */
-      settlementPeriodEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettlementPeriodStart'
+       *   display name: 'TargetConceptCode'
        */
-      settlementPeriodStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitPricePerM3'
+       *   display name: 'TargetSchemeCode'
        */
-      unitPricePerM3: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface ProductionSettlement extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ProductionSettlement';
+    rid: 'ri.Isic0620CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProductionSettlement = {
+export const Isic0620CrosswalkEdge = {
   type: 'object',
-  apiName: 'ProductionSettlement',
+  apiName: 'Isic0620CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProductionSettlement',
+    rid: 'ri.Isic0620CrosswalkEdge',
   },
-} satisfies ProductionSettlement & { internalDoNotUseMetadata: { rid: string } } as ProductionSettlement;
+} satisfies Isic0620CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic0620CrosswalkEdge;
